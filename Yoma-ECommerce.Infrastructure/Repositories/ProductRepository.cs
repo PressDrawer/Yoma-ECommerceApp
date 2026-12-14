@@ -38,7 +38,7 @@ namespace Yoma_ECommerce.Infrastructure.Repositories
         public async Task<Product?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
         {
             return await _context.Products
-                .FirstOrDefaultAsync(p => p.Id == id && !p.IsDeleted, cancellationToken);
+                .FirstAsync(p => p.Id == id && !p.IsDeleted, cancellationToken);
         }
 
         public async Task<Product> UpdateProductAsync(Product product, CancellationToken cancellationToken = default)
