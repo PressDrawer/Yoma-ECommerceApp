@@ -1,6 +1,23 @@
 @Yoma_ECommerceApp_HostAddress = http://localhost:5209
 
-GET {{Yoma_ECommerceApp_HostAddress}}/weatherforecast/
+GET {{Yoma_ECommerceApp_HostAddress}}/api/products
 Accept: application/json
+
+###
+
+GET {{Yoma_ECommerceApp_HostAddress}}/api/products/00000000-0000-0000-0000-000000000000
+Accept: application/json
+
+###
+
+POST {{Yoma_ECommerceApp_HostAddress}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Sample product",
+  "description": "Created via CQRS",
+  "price": 19.99,
+  "stockQuantity": 10
+}
 
 ###
